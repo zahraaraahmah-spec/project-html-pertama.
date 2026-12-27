@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرِّيَاضَةُ وَعَوَامِلُ النَّصْبِ — Bahasa Arab MTs</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Naskh Arabic & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Noto Naskh Arabic"', 'serif'],
+          },
+          colors: {
+            cream: '#FAF8F2',
+            sand: '#E8F5E9',
+            forest: '#1B5E20',
+            grass: '#2E7D32',
+            mint: '#A5D6A7',
+            sportgold: '#F59E0B',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Flip Card 3D Styles */
+    .perspective {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Sporty Stadium Grass Stripes Background */
+    .bg-stadium {
+      background-color: #FAF8F2;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(46, 125, 50, 0.045) 0px,
+          rgba(46, 125, 50, 0.045) 36px,
+          transparent 36px,
+          transparent 72px
+        ),
+        linear-gradient(rgba(27, 94, 32, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 48px;
+    }
+
+    /* Stadium Field Lines inside Hero */
+    .hero-pitch-lines {
+      background-image:
+        radial-gradient(circle at 50% 50%, transparent 56px, rgba(255, 255, 255, 0.22) 56px, rgba(255, 255, 255, 0.22) 58px, transparent 58px),
+        linear-gradient(to right, transparent calc(50% - 1px), rgba(255, 255, 255, 0.2) calc(50% - 1px), rgba(255, 255, 255, 0.2) calc(50% + 1px), transparent calc(50% + 1px));
+    }
+
+    /* RTL Arabic text helper */
+    .ar-text {
+      direction: rtl;
+      font-family: 'Noto Naskh Arabic', serif;
+      line-height: 2;
+    }
+
+    /* Print styling for Rangkuman */
+    @media print {
+      header,
+      nav,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+      }
+    }
+
+    /* Smooth fade animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-stadium text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP HEADER & PROGRESS BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-200 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button onclick="switchTab('home')" class="flex items-center gap-2.5 min-w-0 text-left">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1B5E20] to-[#2E7D32] text-white flex items-center justify-center shrink-0 shadow-sm border border-emerald-400/40">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#2E7D32]">Bahasa Arab MTs • Kelas VII</div>
+          <div class="text-sm font-extrabold text-slate-800 truncate">الرِّيَاضَةُ &amp; Amil Nashab</div>
+        </div>
+      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="progressBadge" class="text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-full">0% Selesai</span>
+      </div>
+    </div>
+    <div class="w-full h-1.5 bg-[#E8F5E9]">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-[#1B5E20] via-[#2E7D32] to-[#F59E0B] transition-all duration-500" style="width: 10%"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 pt-5 pb-28">
+
+    <!-- ==================== TAB 0: BERANDA ==================== -->
+    <section id="tab-home" class="tab-panel animate-fade space-y-5">
+      <!-- Sporty Stadium Hero Card -->
+      <div class="bg-gradient-to-br from-[#1B5E20] via-[#2E7D32] to-[#1B5E20] text-white rounded-3xl p-6 sm:p-8 shadow-lg border border-emerald-500/30 relative overflow-hidden hero-pitch-lines">
+        <div class="relative z-10 flex flex-col items-center text-center">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F59E0B] text-slate-900 text-xs font-extrabold mb-3 shadow-sm">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+            </svg>
+            Pertemuan 1 • ± 25 Menit
+          </span>
+
+          <h1 class="ar-text text-4xl sm:text-5xl font-bold text-white drop-shadow-sm mb-1">
+            الرِّيَاضَةُ وَعَوَامِلُ النَّصْبِ
+          </h1>
+          <p class="text-base sm:text-lg font-bold text-emerald-50 mb-4">
+            Olahraga &amp; Amil Nashab (<span class="ar-text text-xl text-[#F59E0B] font-bold">أَنْ ، لَنْ ، لِـ</span>)
+          </p>
+
+          <!-- FACELESS MUSLIM & MUSLIMAH HERO SVG (Uniform Forest/Mint/Cream/Amber) -->
+          <div class="w-full max-w-sm mx-auto my-2 rounded-2xl bg-[#FAF8F2] border-2 border-[#A5D6A7] p-3 shadow-inner flex items-center justify-center">
+            <svg viewBox="0 0 320 170" class="w-full h-auto" aria-label="Ilustrasi faceless remaja Muslim dan Muslimah sporty">
+              <rect x="0" y="130" width="320" height="40" rx="8" fill="#E8F5E9"/>
+              <line x1="16" y1="138" x2="304" y2="138" stroke="#2E7D32" stroke-width="2" stroke-dasharray="8 6" opacity="0.65"/>
+              <path d="M60 130 A100 72 0 0 1 260 130" fill="none" stroke="#1B5E20" stroke-width="1.5" opacity="0.3"/>
+
+              <!-- Remaja Muslim (Left) - Faceless, Bare-headed (No peci), Soccer Pose -->
+              <g transform="translate(55, 22)">
+                <path d="M32 23 Q32 10 45 10 Q58 10 58 23 Z" fill="#1B5E20"/>
+                <ellipse cx="45" cy="30" rx="12" ry="14" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.5"/>
+                <rect x="41" y="42" width="8" height="7" fill="#A5D6A7"/>
+                <path d="M27 50 Q45 45 63 50 L60 88 L30 88 Z" fill="#2E7D32"/>
+                <rect x="40" y="54" width="10" height="10" rx="2" fill="#F59E0B"/>
+                <path d="M28 52 L14 68" stroke="#A5D6A7" stroke-width="7" stroke-linecap="round"/>
+                <path d="M62 52 L78 60" stroke="#A5D6A7" stroke-width="7" stroke-linecap="round"/>
+                <path d="M30 88 L60 88 L63 108 L47 108 L45 96 L43 108 L27 108 Z" fill="#1B5E20"/>
+                <path d="M35 106 L30 132" stroke="#A5D6A7" stroke-width="8" stroke-linecap="round"/>
+                <path d="M55 106 L68 128" stroke="#A5D6A7" stroke-width="8" stroke-linecap="round"/>
+                <ellipse cx="28" cy="134" rx="8" ry="4" fill="#F59E0B"/>
+                <ellipse cx="72" cy="130" rx="8" ry="4" fill="#F59E0B"/>
+                <circle cx="88" cy="130" r="10" fill="#FAF8F2" stroke="#1B5E20" stroke-width="2"/>
+                <polygon points="88,124 93,128 91,134 85,134 83,128" fill="#1B5E20"/>
+              </g>
+
+              <!-- Remaja Muslimah (Right) - Faceless, Hijab, Badminton Pose -->
+              <g transform="translate(175, 22)">
+                <path d="M30 30 Q30 6 48 6 Q66 6 66 30 Q68 48 60 56 Q48 60 36 56 Q28 48 30 30 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.5"/>
+                <ellipse cx="48" cy="29" rx="10" ry="12" fill="#E8F5E9"/>
+                <path d="M30 50 Q48 46 66 50 L72 98 L24 98 Z" fill="#2E7D32"/>
+                <path d="M32 54 L16 44" stroke="#A5D6A7" stroke-width="8" stroke-linecap="round"/>
+                <path d="M64 54 L78 66" stroke="#A5D6A7" stroke-width="8" stroke-linecap="round"/>
+                <line x1="16" y1="44" x2="2" y2="26" stroke="#1B5E20" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="-2" cy="18" rx="9" ry="12" transform="rotate(-32 -2 18)" fill="#FAF8F2" stroke="#F59E0B" stroke-width="2.5"/>
+                <circle cx="-12" cy="4" r="3" fill="#F59E0B"/>
+                <path d="M38 98 L34 130" stroke="#1B5E20" stroke-width="8" stroke-linecap="round"/>
+                <path d="M58 98 L66 130" stroke="#1B5E20" stroke-width="8" stroke-linecap="round"/>
+                <ellipse cx="32" cy="133" rx="8" ry="4" fill="#F59E0B"/>
+                <ellipse cx="69" cy="133" rx="8" ry="4" fill="#F59E0B"/>
+              </g>
+            </svg>
+          </div>
+
+          <p class="text-sm text-emerald-50 max-w-md mb-5 leading-relaxed">
+            Sentuh salah satu menu di bawah untuk langsung menuju kosakata olahraga, kaidah Nahwu <strong class="text-[#F59E0B]">Amil Nashab</strong>, kuis 3 mode, atau rangkuman!
+          </p>
+
+          <button
+            onclick="switchTab('mufrodat')"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-[#F59E0B] hover:bg-amber-400 active:scale-[0.98] text-slate-900 font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2"
+          >
+            Mulai Belajar Sekarang
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 DIRECT-NAVIGATION MENU CARDS (CLICKABLE) -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- 1. Mufrodat -->
+        <button
+          onclick="switchTab('mufrodat')"
+          class="group bg-white hover:bg-[#E8F5E9] active:scale-[0.98] rounded-3xl p-4 sm:p-5 border-2 border-[#A5D6A7]/70 hover:border-[#2E7D32] shadow-sm transition text-left flex flex-col justify-between gap-2"
+        >
+          <div class="flex items-center justify-between w-full">
+            <span class="w-10 h-10 rounded-2xl bg-[#E8F5E9] text-[#1B5E20] flex items-center justify-center font-extrabold group-hover:bg-[#1B5E20] group-hover:text-white transition">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+            </span>
+            <span class="text-[10px] font-extrabold bg-[#E8F5E9] text-[#1B5E20] px-2 py-0.5 rounded-full border border-[#A5D6A7]">11 Kata</span>
+          </div>
+          <div>
+            <div class="ar-text text-xl sm:text-2xl font-bold text-[#1B5E20] leading-tight">الْمُفْرَدَاتُ</div>
+            <div class="text-xs font-bold text-slate-600">Kosakata Olahraga →</div>
+          </div>
+        </button>
+
+        <!-- 2. Nahwu -->
+        <button
+          onclick="switchTab('nahwu')"
+          class="group bg-white hover:bg-[#E8F5E9] active:scale-[0.98] rounded-3xl p-4 sm:p-5 border-2 border-[#A5D6A7]/70 hover:border-[#2E7D32] shadow-sm transition text-left flex flex-col justify-between gap-2"
+        >
+          <div class="flex items-center justify-between w-full">
+            <span class="w-10 h-10 rounded-2xl bg-[#E8F5E9] text-[#2E7D32] flex items-center justify-center font-extrabold group-hover:bg-[#2E7D32] group-hover:text-white transition">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </span>
+            <span class="text-[10px] font-extrabold bg-[#E8F5E9] text-[#1B5E20] px-2 py-0.5 rounded-full border border-[#A5D6A7]">أَنْ لَنْ لِـ</span>
+          </div>
+          <div>
+            <div class="ar-text text-xl sm:text-2xl font-bold text-[#1B5E20] leading-tight">الْقَوَاعِدُ</div>
+            <div class="text-xs font-bold text-slate-600">Nahwu: Amil Nashab →</div>
+          </div>
+        </button>
+
+        <!-- 3. Kuis -->
+        <button
+          onclick="switchTab('kuis')"
+          class="group bg-white hover:bg-amber-50 active:scale-[0.98] rounded-3xl p-4 sm:p-5 border-2 border-amber-200/80 hover:border-[#F59E0B] shadow-sm transition text-left flex flex-col justify-between gap-2"
+        >
+          <div class="flex items-center justify-between w-full">
+            <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center font-extrabold group-hover:bg-[#F59E0B] group-hover:text-slate-900 transition">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <span class="text-[10px] font-extrabold bg-amber-50 text-amber-800 px-2 py-0.5 rounded-full border border-amber-300">3 Mode</span>
+          </div>
+          <div>
+            <div class="ar-text text-xl sm:text-2xl font-bold text-amber-900 leading-tight">التَّدْرِيبَاتُ</div>
+            <div class="text-xs font-bold text-slate-600">Latihan &amp; Kuis →</div>
+          </div>
+        </button>
+
+        <!-- 4. Rangkuman -->
+        <button
+          onclick="switchTab('rangkuman')"
+          class="group bg-white hover:bg-[#E8F5E9] active:scale-[0.98] rounded-3xl p-4 sm:p-5 border-2 border-[#A5D6A7]/70 hover:border-[#2E7D32] shadow-sm transition text-left flex flex-col justify-between gap-2"
+        >
+          <div class="flex items-center justify-between w-full">
+            <span class="w-10 h-10 rounded-2xl bg-[#E8F5E9] text-[#1B5E20] flex items-center justify-center font-extrabold group-hover:bg-[#1B5E20] group-hover:text-white transition">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            </span>
+            <span class="text-[10px] font-extrabold bg-[#E8F5E9] text-[#1B5E20] px-2 py-0.5 rounded-full border border-[#A5D6A7]">PDF</span>
+          </div>
+          <div>
+            <div class="ar-text text-xl sm:text-2xl font-bold text-[#1B5E20] leading-tight">الرَّنْكُمَانُ</div>
+            <div class="text-xs font-bold text-slate-600">Rangkuman &amp; Cetak →</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: MUFRODAT ==================== -->
+    <section id="tab-mufrodat" class="tab-panel hidden animate-fade space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#1B5E20]">الْمُفْرَدَاتُ — Kosakata Olahraga</h2>
+          <p class="text-xs text-slate-600">Ketuk kartu untuk membalik dan melihat arti. Tekan ikon speaker untuk audio Arab.</p>
+        </div>
+        <span id="mufrodatCounter" class="text-xs font-extrabold text-[#1B5E20] bg-[#E8F5E9] px-3 py-1.5 rounded-full border border-[#A5D6A7] self-start">0 / 11 Dilihat</span>
+      </div>
+
+      <!-- Sub-tabs: Kartu Kosakata vs Contoh Kalimat -->
+      <div class="flex bg-[#E8F5E9] p-1 rounded-2xl gap-1 border border-[#A5D6A7]/70">
+        <button id="subtab-btn-cards" onclick="switchMufrodatSub('cards')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-[#1B5E20] shadow-sm">
+          Kartu Kosakata (11)
+        </button>
+        <button id="subtab-btn-sentences" onclick="switchMufrodatSub('sentences')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-[#1B5E20]">
+          مَاذَا يَعْمَلُ؟ (Kalimat)
+        </button>
+      </div>
+
+      <!-- Sub-panel: Cards Grid -->
+      <div id="subpanel-cards" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+
+      <!-- Sub-panel: Example Sentences -->
+      <div id="subpanel-sentences" class="hidden space-y-3">
+        <div class="flex items-center justify-between bg-white p-3 rounded-2xl border border-[#A5D6A7] shadow-sm">
+          <span class="text-xs font-bold text-slate-700">Tampilkan Terjemahan</span>
+          <button
+            id="toggleTranslationBtn"
+            onclick="toggleTranslations()"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#2E7D32] text-white hover:bg-[#1B5E20] transition"
+          >
+            Sembunyikan
+          </button>
+        </div>
+        <div id="sentencesList" class="space-y-2.5"></div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button onclick="switchTab('nahwu')" class="px-5 py-3 rounded-2xl bg-[#1B5E20] text-white text-sm font-bold shadow-sm hover:bg-[#2E7D32] transition">
+          Lanjut ke Kaidah Nahwu →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: NAHWU (AMIL NASHAB) ==================== -->
+    <section id="tab-nahwu" class="tab-panel hidden animate-fade space-y-4">
+      <div>
+        <h2 class="text-xl font-extrabold text-[#1B5E20]">الْقَوَاعِدُ وَالتَّرَاكِيبُ — Amil Nashab</h2>
+        <p class="text-xs text-slate-600">Materi Ilmu Nahwu: Huruf yang menashabkan <em>fi'il mudhari'</em>.</p>
+      </div>
+
+      <!-- Definition Card -->
+      <div class="bg-gradient-to-br from-[#1B5E20] to-[#2E7D32] text-white rounded-3xl p-5 shadow-md">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#F59E0B] mb-1">Pengertian Singkat</div>
+        <p class="text-sm sm:text-base leading-relaxed font-medium">
+          <strong>Amil Nashab</strong> (<span class="ar-text text-xl text-[#F59E0B] font-bold">عَوَامِلُ النَّصْبِ</span>) adalah huruf yang masuk ke depan <em>fi'il mudhari'</em> dan mengubah harakat/huruf akhirnya menjadi <strong>nashab</strong> (dibaca <em>fathah</em> atau membuang <em>nun</em>).
+        </p>
+      </div>
+
+      <!-- Accordions for 3 Letters -->
+      <div class="space-y-3">
+        <!-- 1. أن -->
+        <div class="bg-white rounded-2xl border border-[#A5D6A7]/70 shadow-sm overflow-hidden">
+          <button onclick="toggleAccordion('acc-an')" class="w-full p-4 flex items-center justify-between text-left hover:bg-[#E8F5E9]/40 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-[#E8F5E9] text-[#1B5E20] font-bold text-2xl ar-text flex items-center justify-center border border-[#A5D6A7]">أَنْ</span>
+              <div>
+                <div class="font-bold text-sm text-slate-800">1. أَنْ (An Mashdariyah)</div>
+                <div class="text-xs text-slate-500">Biasanya terletak di antara dua <em>fi'il</em> (kata kerja)</div>
+              </div>
+            </div>
+            <svg id="icon-acc-an" class="w-5 h-5 text-slate-400 transition-transform rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="acc-an" class="px-4 pb-4 space-y-2 border-t border-slate-100 pt-3">
+            <div class="p-3 rounded-xl bg-[#FAF8F2]">
+              <div class="ar-text text-xl font-bold text-[#1B5E20]">أَنَا أُرِيدُ <span class="text-amber-600 underline decoration-2">أَنْ أَذْهَبَ</span> إِلَى الْمَكْتَبَةِ</div>
+              <div class="text-xs text-slate-600">Saya ingin pergi ke perpustakaan.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#FAF8F2]">
+              <div class="ar-text text-xl font-bold text-[#1B5E20]">نَحْنُ نُرِيدُ <span class="text-amber-600 underline decoration-2">أَنْ نَرْجِعَ</span></div>
+              <div class="text-xs text-slate-600">Kami ingin pulang.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#FAF8F2]">
+              <div class="ar-text text-xl font-bold text-[#1B5E20]">الطَّالِبُ يُحِبُّ <span class="text-amber-600 underline decoration-2">أَنْ يُطَالِعَ</span> الدُّرُوسَ</div>
+              <div class="text-xs text-slate-600">Siswa itu suka menelaah/mengulang pelajaran.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. لن -->
+        <div class="bg-white rounded-2xl border border-[#A5D6A7]/70 shadow-sm overflow-hidden">
+          <button onclick="toggleAccordion('acc-lan')" class="w-full p-4 flex items-center justify-between text-left hover:bg-[#E8F5E9]/40 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-700 font-bold text-2xl ar-text flex items-center justify-center border border-rose-200">لَنْ</span>
+              <div>
+                <div class="font-bold text-sm text-slate-800">2. لَنْ (Tidak akan)</div>
+                <div class="text-xs text-slate-500">Menafikan perbuatan yang akan datang</div>
+              </div>
+            </div>
+            <svg id="icon-acc-lan" class="w-5 h-5 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="acc-lan" class="hidden px-4 pb-4 space-y-2 border-t border-slate-100 pt-3">
+            <div class="p-3 rounded-xl bg-[#FAF8F2]">
+              <div class="ar-text text-xl font-bold text-[#1B5E20]"><span class="text-rose-600 underline decoration-2">لَنْ يَلْعَبَ</span> الطَّالِبُ قَبْلَ مُطَالَعَةِ الدَّرْسِ</div>
+              <div class="text-xs text-slate-600">Siswa tidak akan bermain sebelum mengulang pelajaran.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#FAF8F2]">
+              <div class="ar-text text-xl font-bold text-[#1B5E20]"><span class="text-rose-600 underline decoration-2">لَنْ يَتَكَلَّمَ</span> الْحَكَمُ مَعَ اللَّاعِبِ</div>
+              <div class="text-xs text-slate-600">Wasit tidak akan berbicara dengan pemain.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#FAF8F2]">
+              <div class="ar-text text-xl font-bold text-[#1B5E20]"><span class="text-rose-600 underline decoration-2">لَنْ يَنْجَحَ</span> مَنْ كَسِلَ</div>
+              <div class="text-xs text-slate-600">Tidak akan berhasil orang yang malas.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. لـ -->
+        <div class="bg-white rounded-2xl border border-[#A5D6A7]/70 shadow-sm overflow-hidden">
+          <button onclick="toggleAccordion('acc-li')" class="w-full p-4 flex items-center justify-between text-left hover:bg-[#E8F5E9]/40 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-800 font-bold text-2xl ar-text flex items-center justify-center border border-amber-200">لِـ</span>
+              <div>
+                <div class="font-bold text-sm text-slate-800">3. لِـ (Agar / Supaya / Untuk)</div>
+                <div class="text-xs text-slate-500">Menjelaskan alasan atau tujuan</div>
+              </div>
+            </div>
+            <svg id="icon-acc-li" class="w-5 h-5 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="acc-li" class="hidden px-4 pb-4 space-y-2 border-t border-slate-100 pt-3">
+            <div class="p-3 rounded-xl bg-[#FAF8F2]">
+              <div class="ar-text text-xl font-bold text-[#1B5E20]">فَاطِمَةُ تَذْهَبُ إِلَى الْمَلْعَبِ <span class="text-[#2E7D32] underline decoration-2">لِتَلْعَبَ</span> كُرَةَ السَّلَّةِ</div>
+              <div class="text-xs text-slate-600">Fatimah pergi ke lapangan untuk bermain bola basket.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#FAF8F2]">
+              <div class="ar-text text-xl font-bold text-[#1B5E20]">يَذْهَبُ أَحْمَدُ إِلَى الْمَسْبَحِ <span class="text-[#2E7D32] underline decoration-2">لِيَسْبَحَ</span></div>
+              <div class="text-xs text-slate-600">Ahmad pergi ke kolam renang untuk berenang.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#FAF8F2]">
+              <div class="ar-text text-xl font-bold text-[#1B5E20]">تَدْخُلُ مَرْيَمُ إِلَى غُرْفَةِ النَّوْمِ <span class="text-[#2E7D32] underline decoration-2">لِتَسْتَرِيحَ</span></div>
+              <div class="text-xs text-slate-600">Maryam masuk ke kamar tidur untuk beristirahat.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Perubahan Fi'il Mudhari' -->
+      <div class="bg-white rounded-3xl p-5 border border-[#A5D6A7]/70 shadow-sm space-y-4">
+        <div>
+          <h3 class="font-extrabold text-base text-[#1B5E20]">Tabel Perubahan Fi'il Mudhari'</h3>
+          <p class="text-xs text-slate-500">Perhatikan akhir kata sebelum dan sesudah dimasuki Amil Nashab.</p>
+        </div>
+
+        <!-- Kelompok 1: Selain Af'alul Khamsah -->
+        <div>
+          <div class="text-xs font-bold text-[#2E7D32] mb-2">A. Selain Af'alul Khamsah → Berharakat Fathah</div>
+          <div class="overflow-x-auto rounded-2xl border border-[#A5D6A7]">
+            <table class="w-full text-center text-sm">
+              <thead class="bg-[#E8F5E9] text-[#1B5E20] text-xs font-bold">
+                <tr>
+                  <th class="p-2.5 border-b border-[#A5D6A7]">Sebelum</th>
+                  <th class="p-2.5 border-b border-[#A5D6A7]">→</th>
+                  <th class="p-2.5 border-b border-[#A5D6A7]">Sesudah Amil Nashab</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 ar-text text-xl font-bold">
+                <tr><td class="p-2">يَلْعَبُ</td><td class="text-slate-400 font-sans text-xs">→</td><td class="p-2 text-[#2E7D32]">لَنْ يَلْعَبَ</td></tr>
+                <tr><td class="p-2">تَلْعَبُ</td><td class="text-slate-400 font-sans text-xs">→</td><td class="p-2 text-[#2E7D32]">لَنْ تَلْعَبَ</td></tr>
+                <tr><td class="p-2">أَلْعَبُ</td><td class="text-slate-400 font-sans text-xs">→</td><td class="p-2 text-[#2E7D32]">لَنْ أَلْعَبَ</td></tr>
+                <tr><td class="p-2">نَلْعَبُ</td><td class="text-slate-400 font-sans text-xs">→</td><td class="p-2 text-[#2E7D32]">لَنْ نَلْعَبَ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Kelompok 2: Af'alul Khamsah -->
+        <div>
+          <div class="text-xs font-bold text-amber-700 mb-2">B. Af'alul Khamsah (يَفْعَلَانِ، تَفْعَلَانِ، يَفْعَلُونَ، تَفْعَلُونَ، تَفْعَلِينَ) → Dibuang Huruf Nun (ن)</div>
+          <div class="overflow-x-auto rounded-2xl border border-amber-200">
+            <table class="w-full text-center text-sm">
+              <thead class="bg-amber-50 text-amber-900 text-xs font-bold">
+                <tr>
+                  <th class="p-2.5 border-b border-amber-200">Sebelum</th>
+                  <th class="p-2.5 border-b border-amber-200">→</th>
+                  <th class="p-2.5 border-b border-amber-200">Sesudah Amil Nashab</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-amber-100 ar-text text-xl font-bold">
+                <tr><td class="p-2">يَلْعَبَانِ</td><td class="text-slate-400 font-sans text-xs">→</td><td class="p-2 text-amber-700">لَنْ يَلْعَبَا</td></tr>
+                <tr><td class="p-2">تَلْعَبَانِ</td><td class="text-slate-400 font-sans text-xs">→</td><td class="p-2 text-amber-700">لَنْ تَلْعَبَا</td></tr>
+                <tr><td class="p-2">يَلْعَبُونَ</td><td class="text-slate-400 font-sans text-xs">→</td><td class="p-2 text-amber-700">لَنْ يَلْعَبُوا</td></tr>
+                <tr><td class="p-2">تَلْعَبُونَ</td><td class="text-slate-400 font-sans text-xs">→</td><td class="p-2 text-amber-700">لَنْ تَلْعَبُوا</td></tr>
+                <tr><td class="p-2">تَلْعَبِينَ</td><td class="text-slate-400 font-sans text-xs">→</td><td class="p-2 text-amber-700">لَنْ تَلْعَبِي</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button onclick="switchTab('kuis')" class="px-5 py-3 rounded-2xl bg-[#1B5E20] text-white text-sm font-bold shadow-sm hover:bg-[#2E7D32] transition">
+          Lanjut ke Kuis Interaktif →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: KUIS INTERAKTIF (3 MODE) ==================== -->
+    <section id="tab-kuis" class="tab-panel hidden animate-fade space-y-4">
+      <div>
+        <h2 class="text-xl font-extrabold text-[#1B5E20]">التَّدْرِيبَاتُ وَالْكُوِيزُ — Latihan &amp; Kuis</h2>
+        <p class="text-xs text-slate-600">Pilih mode latihan lalu ketuk jawaban langsung dari layar HP.</p>
+      </div>
+
+      <!-- Mode Switcher (3 Modes) -->
+      <div class="grid grid-cols-3 bg-[#E8F5E9] p-1 rounded-2xl gap-1 border border-[#A5D6A7]/70">
+        <button id="quiz-btn-mufrodat" onclick="switchQuizMode('mufrodat')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold transition bg-white text-[#1B5E20] shadow-sm">
+          Mode A: Mufrodat (5)
+        </button>
+        <button id="quiz-btn-nahwu" onclick="switchQuizMode('nahwu')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold transition text-slate-600 hover:text-[#1B5E20]">
+          Mode B: Amil (10)
+        </button>
+        <button id="quiz-btn-koreksi" onclick="switchQuizMode('koreksi')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold transition text-slate-600 hover:text-[#1B5E20]">
+          Mode C: Koreksi (5)
+        </button>
+      </div>
+
+      <!-- Quiz Container -->
+      <div id="quizContainer" class="bg-white rounded-3xl p-5 sm:p-6 border border-[#A5D6A7]/70 shadow-sm"></div>
+    </section>
+
+    <!-- ==================== TAB 4: RANGKUMAN ==================== -->
+    <section id="tab-rangkuman" class="tab-panel hidden animate-fade space-y-4">
+      <div>
+        <h2 class="text-xl font-extrabold text-[#1B5E20]">الرَّنْكُمَانُ — Rangkuman &amp; Checklist</h2>
+        <p class="text-xs text-slate-600">Ringkasan cepat pertemuan ini untuk dihafal atau dicetak.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 border border-[#A5D6A7]/70 shadow-sm space-y-4 print-shadow-none">
+        <div>
+          <h3 class="font-extrabold text-[#1B5E20] text-sm mb-2">1. Rumus Cepat Amil Nashab (<span class="ar-text text-base">عَوَامِلُ النَّصْبِ</span>)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-2xl bg-[#E8F5E9] border border-[#A5D6A7]">
+              <div class="ar-text text-2xl font-bold text-[#1B5E20]">أَنْ</div>
+              <div class="text-xs font-semibold text-slate-700">Di antara dua <em>fi'il</em> (contoh: <span class="ar-text text-sm">أُرِيدُ أَنْ أَذْهَبَ</span>)</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200">
+              <div class="ar-text text-2xl font-bold text-rose-700">لَنْ</div>
+              <div class="text-xs font-semibold text-slate-700">Tidak akan (contoh: <span class="ar-text text-sm">لَنْ يَلْعَبَ</span>)</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+              <div class="ar-text text-2xl font-bold text-amber-800">لِـ</div>
+              <div class="text-xs font-semibold text-slate-700">Agar/untuk (contoh: <span class="ar-text text-sm">لِتَلْعَبَ</span>)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-3">
+          <h3 class="font-extrabold text-[#1B5E20] text-sm mb-2">2. Tanda Nashab pada Fi'il Mudhari'</h3>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+            <li>Selain <em>af'alul khamsah</em> → akhir kata berharakat <strong>fathah</strong> (<span class="ar-text text-base font-bold">يَلْعَبَ</span>).</li>
+            <li><em>Af'alul khamsah</em> → <strong>dibuang huruf nun</strong> (<span class="ar-text text-base font-bold">يَلْعَبَانِ ← لَنْ يَلْعَبَا</span>).</li>
+          </ul>
+        </div>
+
+        <div class="border-t border-slate-100 pt-3">
+          <h3 class="font-extrabold text-[#1B5E20] text-sm mb-2">3. Daftar 11 Mufrodat Olahraga</h3>
+          <div id="summaryVocabList" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Checklist Mandiri -->
+      <div class="bg-white rounded-3xl p-5 border border-[#A5D6A7]/70 shadow-sm space-y-3 no-print">
+        <h3 class="font-extrabold text-[#1B5E20] text-sm">Checklist Pemahaman Mandiri</h3>
+        <div id="checklistContainer" class="space-y-2"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-2.5 no-print">
+        <button onclick="window.print()" class="flex-1 py-3.5 px-5 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          Cetak / Simpan PDF
+        </button>
+        <button onclick="openResetModal()" class="py-3.5 px-5 rounded-2xl bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 font-bold text-sm transition">
+          Reset Progres
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM THUMB-FRIENDLY NAVIGATION -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-emerald-200 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] no-print">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 h-16">
+      <button onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#1B5E20] font-bold text-[10px]">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Beranda
+      </button>
+      <button onclick="switchTab('mufrodat')" data-nav="mufrodat" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 font-medium text-[10px]">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+        Mufrodat
+      </button>
+      <button onclick="switchTab('nahwu')" data-nav="nahwu" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 font-medium text-[10px]">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        Nahwu
+      </button>
+      <button onclick="switchTab('kuis')" data-nav="kuis" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 font-medium text-[10px]">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Kuis
+      </button>
+      <button onclick="switchTab('rangkuman')" data-nav="rangkuman" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 font-medium text-[10px]">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        Rangkuman
+      </button>
+    </div>
+  </nav>
+
+  <!-- CUSTOM RESET CONFIRMATION MODAL (No alert/confirm) -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl space-y-4 text-center animate-fade">
+      <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="font-extrabold text-slate-800 text-base">Reset Semua Progres?</h3>
+        <p class="text-xs text-slate-500 mt-1">Riwayat kartu mufrodat, skor kuis, dan checklist mandiri akan dikembalikan ke awal.</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200 transition">Batal</button>
+        <button onclick="confirmReset()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-700 transition">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg"></div>
+
+  <script>
+    // ==================== DATA: 11 MUFRODAT (UNIFORM FOREST/MINT/CREAM/AMBER FACELESS ATHLETES) ====================
+    const sportIcons = {
+      // 1. Bola Basket (Bare-headed faceless male youth, no peci)
+      basket: `<svg viewBox="0 0 96 80" class="w-24 h-20">
+        <rect x="68" y="8" width="22" height="18" rx="2" fill="#FAF8F2" stroke="#1B5E20" stroke-width="2"/>
+        <line x1="60" y1="24" x2="72" y2="24" stroke="#F59E0B" stroke-width="3"/>
+        <path d="M61 24l2 10h6l2-10" fill="none" stroke="#2E7D32" stroke-width="1.5"/>
+        <circle cx="56" cy="14" r="6" fill="#F59E0B" stroke="#1B5E20" stroke-width="1.5"/>
+        <path d="M26 19 Q32 10 38 19 Z" fill="#1B5E20"/>
+        <circle cx="32" cy="22" r="6.5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.4"/>
+        <path d="M25 29 L39 29 L37 50 L27 50 Z" fill="#2E7D32"/>
+        <path d="M38 30 L50 18" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M26 30 L16 38" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="27" y="49" width="10" height="8" rx="2" fill="#1B5E20"/>
+        <path d="M29 57 L24 70" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M35 57 L43 68" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="20" y="69" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+        <rect x="41" y="67" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+      </svg>`,
+
+      // 2. Sepak Bola (Bare-headed faceless male youth, no peci)
+      sepak: `<svg viewBox="0 0 96 80" class="w-24 h-20">
+        <line x1="8" y1="73" x2="88" y2="73" stroke="#2E7D32" stroke-width="3" stroke-linecap="round"/>
+        <path d="M34 18 Q40 9 46 18 Z" fill="#1B5E20"/>
+        <circle cx="40" cy="21" r="6.5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.4"/>
+        <path d="M33 28 L47 28 L45 48 L35 48 Z" fill="#2E7D32"/>
+        <path d="M33 30 L21 38" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M47 30 L58 36" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="35" y="48" width="10" height="8" rx="2" fill="#1B5E20"/>
+        <path d="M37 56 L32 70" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M43 56 L57 65" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="27" y="69" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+        <rect x="55" y="64" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+        <circle cx="72" cy="65" r="7" fill="#FAF8F2" stroke="#1B5E20" stroke-width="1.8"/>
+        <polygon points="72,61 75,64 74,68 70,68 69,64" fill="#1B5E20"/>
+      </svg>`,
+
+      // 3. Bola Kasti / Bisbol (Bare-headed faceless male youth, no peci)
+      bisbol: `<svg viewBox="0 0 96 80" class="w-24 h-20">
+        <line x1="8" y1="73" x2="88" y2="73" stroke="#2E7D32" stroke-width="3" stroke-linecap="round"/>
+        <path d="M30 18 Q36 9 42 18 Z" fill="#1B5E20"/>
+        <circle cx="36" cy="21" r="6.5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.4"/>
+        <path d="M29 28 L43 28 L42 49 L30 49 Z" fill="#2E7D32"/>
+        <path d="M42 32 L54 34" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="53" y1="34" x2="72" y2="16" stroke="#1B5E20" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="78" cy="28" r="4.5" fill="#F59E0B" stroke="#1B5E20" stroke-width="1.4"/>
+        <rect x="30" y="48" width="12" height="8" rx="2" fill="#1B5E20"/>
+        <path d="M33 56 L29 70" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M39 56 L45 70" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="24" y="69" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+        <rect x="42" y="69" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+      </svg>`,
+
+      // 4. Bola Voli (Hijabi Muslimah faceless)
+      voli: `<svg viewBox="0 0 96 80" class="w-24 h-20">
+        <line x1="72" y1="18" x2="72" y2="73" stroke="#1B5E20" stroke-width="2.5"/>
+        <rect x="72" y="20" width="18" height="16" fill="none" stroke="#A5D6A7" stroke-width="1.5"/>
+        <path d="M27 24 Q27 11 36 11 Q45 11 45 24 Q46 31 41 34 Q36 36 31 34 Q26 31 27 24 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.4"/>
+        <circle cx="36" cy="21" r="5.5" fill="#E8F5E9"/>
+        <path d="M28 31 L44 31 L46 53 L26 53 Z" fill="#2E7D32"/>
+        <path d="M42 32 L54 20" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M29 33 L20 42" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="58" cy="14" r="6" fill="#F59E0B" stroke="#1B5E20" stroke-width="1.4"/>
+        <path d="M32 53 L28 70" stroke="#1B5E20" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M41 53 L46 70" stroke="#1B5E20" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="24" y="69" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+        <rect x="44" y="69" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+      </svg>`,
+
+      // 5. Tinju (Bare-headed faceless male youth, no peci)
+      tinju: `<svg viewBox="0 0 96 80" class="w-24 h-20">
+        <line x1="6" y1="54" x2="90" y2="54" stroke="#2E7D32" stroke-width="1.8" opacity="0.6"/>
+        <line x1="6" y1="64" x2="90" y2="64" stroke="#1B5E20" stroke-width="1.8" opacity="0.4"/>
+        <path d="M36 18 Q42 9 48 18 Z" fill="#1B5E20"/>
+        <circle cx="42" cy="21" r="6.5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.4"/>
+        <path d="M35 28 L49 28 L48 49 L36 49 Z" fill="#2E7D32"/>
+        <path d="M48 31 L62 28" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="65" cy="27" r="5.5" fill="#F59E0B" stroke="#1B5E20" stroke-width="1.4"/>
+        <path d="M35 31 L26 36" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="24" cy="37" r="5" fill="#F59E0B" stroke="#1B5E20" stroke-width="1.4"/>
+        <rect x="36" y="48" width="12" height="9" rx="2" fill="#1B5E20"/>
+        <path d="M39 57 L34 71" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M45 57 L52 71" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="29" y="70" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+        <rect x="50" y="70" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+      </svg>`,
+
+      // 6. Bulu Tangkis (Hijabi Muslimah faceless)
+      badminton: `<svg viewBox="0 0 96 80" class="w-24 h-20">
+        <line x1="8" y1="73" x2="88" y2="73" stroke="#2E7D32" stroke-width="3" stroke-linecap="round"/>
+        <path d="M28 24 Q28 11 37 11 Q46 11 46 24 Q47 31 42 34 Q37 36 32 34 Q27 31 28 24 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.4"/>
+        <circle cx="37" cy="21" r="5.5" fill="#E8F5E9"/>
+        <path d="M29 31 L45 31 L47 53 L27 53 Z" fill="#2E7D32"/>
+        <path d="M44 32 L57 24" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="57" y1="24" x2="66" y2="17" stroke="#1B5E20" stroke-width="2.2"/>
+        <ellipse cx="70" cy="14" rx="5.5" ry="7.5" transform="rotate(42 70 14)" fill="#FAF8F2" stroke="#F59E0B" stroke-width="2"/>
+        <circle cx="82" cy="22" r="2.5" fill="#F59E0B"/>
+        <path d="M33 53 L28 70" stroke="#1B5E20" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M42 53 L48 70" stroke="#1B5E20" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="24" y="69" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+        <rect x="46" y="69" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+      </svg>`,
+
+      // 7. Tenis Meja (Bare-headed faceless male youth, no peci)
+      pingpong: `<svg viewBox="0 0 96 80" class="w-24 h-20">
+        <rect x="46" y="48" width="44" height="6" rx="1.5" fill="#2E7D32"/>
+        <line x1="68" y1="42" x2="68" y2="48" stroke="#FAF8F2" stroke-width="2.5"/>
+        <line x1="52" y1="54" x2="52" y2="73" stroke="#1B5E20" stroke-width="2.5"/>
+        <line x1="84" y1="54" x2="84" y2="73" stroke="#1B5E20" stroke-width="2.5"/>
+        <circle cx="62" cy="36" r="3" fill="#F59E0B"/>
+        <path d="M18 19 Q24 10 30 19 Z" fill="#1B5E20"/>
+        <circle cx="24" cy="22" r="6.5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.4"/>
+        <path d="M17 29 L31 29 L30 49 L18 49 Z" fill="#2E7D32"/>
+        <path d="M31 32 L44 37" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="47" cy="37" r="4.5" fill="#F59E0B" stroke="#1B5E20" stroke-width="1.2"/>
+        <rect x="18" y="49" width="12" height="8" rx="2" fill="#1B5E20"/>
+        <path d="M21 57 L18 71" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M27 57 L32 71" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>`,
+
+      // 8. Lempar Lembing (Bare-headed faceless male youth, no peci)
+      lembing: `<svg viewBox="0 0 96 80" class="w-24 h-20">
+        <line x1="8" y1="73" x2="88" y2="73" stroke="#2E7D32" stroke-width="3" stroke-linecap="round"/>
+        <line x1="18" y1="30" x2="82" y2="12" stroke="#1B5E20" stroke-width="2.8" stroke-linecap="round"/>
+        <polygon points="86,11 77,10 79,16" fill="#F59E0B"/>
+        <path d="M36 19 Q42 10 48 19 Z" fill="#1B5E20"/>
+        <circle cx="42" cy="22" r="6.5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.4"/>
+        <path d="M35 29 L49 29 L47 49 L35 49 Z" fill="#2E7D32"/>
+        <path d="M36 30 L48 22" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="35" y="48" width="12" height="8" rx="2" fill="#1B5E20"/>
+        <path d="M37 56 L26 69" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M44 56 L54 70" stroke="#A5D6A7" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="22" y="68" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+        <rect x="52" y="69" width="8" height="3.5" rx="1.5" fill="#F59E0B"/>
+      </svg>`,
+
+      // 9. Balap Mobil (Bare-headed faceless male youth, no peci)
+      mobil: `<svg viewBox="0 0 96 80" class="w-24 h-20">
+        <line x1="6" y1="68" x2="90" y2="68" stroke="#1B5E20" stroke-width="3" stroke-linecap="round"/>
+        <path d="M38 30 Q44 22 50 30 Z" fill="#1B5E20"/>
+        <circle cx="44" cy="34" r="6" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.3"/>
+        <path d="M38 40 L50 40 L52 46 L36 46 Z" fill="#2E7D32"/>
+        <path d="M12 52 L22 42 L68 42 L84 52 L84 62 L12 62 Z" fill="#2E7D32" stroke="#1B5E20" stroke-width="2"/>
+        <rect x="64" y="46" width="10" height="5" rx="1" fill="#F59E0B"/>
+        <circle cx="26" cy="62" r="8" fill="#1B5E20" stroke="#FAF8F2" stroke-width="2"/>
+        <circle cx="70" cy="62" r="8" fill="#1B5E20" stroke="#FAF8F2" stroke-width="2"/>
+      </svg>`,
+
+      // 10. Karate (Bare-headed faceless male youth, no peci)
+      karate: `<svg viewBox="0 0 96 80" class="w-24 h-20">
+        <line x1="8" y1="73" x2="88" y2="73" stroke="#2E7D32" stroke-width="3" stroke-linecap="round"/>
+        <path d="M32 18 Q38 9 44 18 Z" fill="#1B5E20"/>
+        <circle cx="38" cy="21" r="6.5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.4"/>
+        <path d="M30 28 L46 28 L48 51 L28 51 Z" fill="#FAF8F2" stroke="#1B5E20" stroke-width="1.8"/>
+        <rect x="29" y="42" width="18" height="4" fill="#1B5E20"/>
+        <path d="M45 31 L60 32" stroke="#FAF8F2" stroke-width="5" stroke-linecap="round"/>
+        <path d="M30 31 L20 38" stroke="#FAF8F2" stroke-width="5" stroke-linecap="round"/>
+        <path d="M34 51 L30 71" stroke="#FAF8F2" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M44 51 L65 44" stroke="#FAF8F2" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="67" cy="43" r="3" fill="#F59E0B"/>
+        <circle cx="30" cy="72" r="3" fill="#F59E0B"/>
+      </svg>`,
+
+      // 11. Berkuda (Faceless rider with saddle/bridle equipment silhouette, no horse body)
+      kuda: `<svg viewBox="0 0 96 80" class="w-24 h-20">
+        <line x1="8" y1="74" x2="88" y2="74" stroke="#2E7D32" stroke-width="3" stroke-linecap="round"/>
+        <path d="M24 46 Q48 36 70 46 L66 56 L28 56 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.8"/>
+        <path d="M46 56 L46 68 L52 68" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+        <path d="M54 32 L78 44" fill="none" stroke="#1B5E20" stroke-width="2.2" stroke-dasharray="4 2"/>
+        <path d="M36 16 Q42 8 48 16 Z" fill="#1B5E20"/>
+        <circle cx="42" cy="20" r="6" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.4"/>
+        <path d="M36 27 L48 27 L48 45 L36 45 Z" fill="#2E7D32"/>
+        <path d="M47 30 L58 34" stroke="#A5D6A7" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+    };
+
+    const mufrodatData = [
+      { id: 1, ar: 'كُرَةُ السَّلَّةِ', tr: 'Kuratus sallah', idn: 'Bola basket', icon: sportIcons.basket },
+      { id: 2, ar: 'كُرَةُ الْقَدَمِ', tr: 'Kuratul qadam', idn: 'Sepak bola', icon: sportIcons.sepak },
+      { id: 3, ar: 'كُرَةُ الْمِضْرَبِ', tr: 'Kuratul midhrab', idn: 'Bola kasti / bisbol', icon: sportIcons.bisbol },
+      { id: 4, ar: 'كُرَةُ الطَّائِرَةِ', tr: 'Kuratuth thā’irah', idn: 'Bola voli', icon: sportIcons.voli },
+      { id: 5, ar: 'الْمُلَاكَمَةُ', tr: 'Al-mulākamah', idn: 'Tinju', icon: sportIcons.tinju },
+      { id: 6, ar: 'كُرَةُ الرِّيشَةِ', tr: 'Kuratur rīsyah', idn: 'Bulu tangkis', icon: sportIcons.badminton },
+      { id: 7, ar: 'كُرَةُ الطَّاوِلَةِ', tr: 'Kuratuth thāwilah', idn: 'Tenis meja', icon: sportIcons.pingpong },
+      { id: 8, ar: 'رَمْيُ الرُّمْحِ', tr: 'Ramyur rumhi', idn: 'Lempar lembing', icon: sportIcons.lembing },
+      { id: 9, ar: 'سِبَاقُ السَّيَّارَاتِ', tr: 'Sibāqus sayyārāt', idn: 'Balap mobil', icon: sportIcons.mobil },
+      { id: 10, ar: 'الْكَارَاتِيه', tr: 'Al-kārātīh', idn: 'Karate', icon: sportIcons.karate },
+      { id: 11, ar: 'رُكُوبُ الْخَيْلِ', tr: 'Rukūbul khail', idn: 'Berkuda', icon: sportIcons.kuda },
+    ];
+
+    const sentencesData = [
+      { ar: 'يُحَاوِلُ أَنْ يَرْمِيَ الْكُرَةَ فِي السَّلَّةِ', idn: 'Dia berusaha melempar bola ke dalam keranjang' },
+      { ar: 'يُحِبُّ أَنْ يَسْبَحَ فِي الْمَسْبَحِ', idn: 'Dia suka berenang di kolam renang' },
+      { ar: 'يُحِبُّ أَنْ يَرْكَبَ الدَّرَّاجَةَ', idn: 'Dia suka mengendarai sepeda' },
+      { ar: 'يَجْلِسُ لِيُشَاهِدَ التِّلْفَازَ', idn: 'Dia duduk untuk menonton televisi' },
+      { ar: 'يَذْهَبُ إِلَى النَّادِي لِيُشَاهِدَ الْمُبَارَاةَ', idn: 'Dia pergi ke klub/stadion untuk menonton pertandingan' },
+      { ar: 'يَدْخُلُ الْحَكَمُ إِلَى الْمَلْعَبِ لِيَقُودَ الْمُبَارَاةَ', idn: 'Wasit masuk ke lapangan untuk memimpin pertandingan' },
+      { ar: 'لَنْ يَتَكَلَّمَ الْحَكَمُ مَعَ اللَّاعِبِ', idn: 'Wasit tidak akan berbicara dengan pemain' },
+      { ar: 'لَنْ يَلْمَسَ اللَّاعِبُ الْكُرَةَ', idn: 'Pemain tidak akan menyentuh bola' },
+      { ar: 'لَنْ تُشَاهِدَ الطَّالِبَةُ الْمُبَارَاةَ', idn: 'Siswi itu tidak akan menonton pertandingan' },
+    ];
+
+    const quizMufrodat = [
+      {
+        icon: sportIcons.badminton,
+        prompt: 'Apa bahasa Arab dari olahraga yang sedang dilakukan pada gambar di atas?',
+        options: ['كُرَةُ الرِّيشَةِ', 'كُرَةُ السَّلَّةِ', 'كُرَةُ الطَّاوِلَةِ', 'رَمْيُ الرُّمْحِ'],
+        answer: 'كُرَةُ الرِّيشَةِ',
+        explain: 'كُرَةُ الرِّيشَةِ artinya bulu tangkis.'
+      },
+      {
+        icon: sportIcons.lembing,
+        prompt: 'Apa bahasa Arab dari olahraga melempar lembing di atas?',
+        options: ['سِبَاقُ السَّيَّارَاتِ', 'رَمْيُ الرُّمْحِ', 'الْمُلَاكَمَةُ', 'كُرَةُ الْقَدَمِ'],
+        answer: 'رَمْيُ الرُّمْحِ',
+        explain: 'رَمْيُ الرُّمْحِ artinya lempar lembing.'
+      },
+      {
+        icon: sportIcons.kuda,
+        prompt: 'Olahraga berkuda dalam bahasa Arab disebut...',
+        options: ['الْكَارَاتِيه', 'رُكُوبُ الْخَيْلِ', 'كُرَةُ الْمِضْرَبِ', 'كُرَةُ الطَّائِرَةِ'],
+        answer: 'رُكُوبُ الْخَيْلِ',
+        explain: 'رُكُوبُ الْخَيْلِ artinya berkuda.'
+      },
+      {
+        icon: sportIcons.tinju,
+        prompt: 'Apa arti dari "الْمُلَاكَمَةُ" sesuai gambar di atas?',
+        options: ['Tenis meja', 'Bola voli', 'Tinju', 'Karate'],
+        answer: 'Tinju',
+        explain: 'الْمُلَاكَمَةُ artinya olahraga tinju.'
+      },
+      {
+        icon: sportIcons.pingpong,
+        prompt: 'Apa bahasa Arab dari Tenis meja?',
+        options: ['كُرَةُ الْقَدَمِ', 'كُرَةُ الطَّاوِلَةِ', 'كُرَةُ السَّلَّةِ', 'كُرَةُ الرِّيشَةِ'],
+        answer: 'كُرَةُ الطَّاوِلَةِ',
+        explain: 'كُرَةُ الطَّاوِلَةِ artinya tenis meja.'
+      },
+    ];
+
+    const quizNahwu = [
+      { sentence: 'أَذْهَبُ إِلَى مَلْعَبِ الْمَدْرَسَةِ ... أُشَاهِدَ الْمُبَارَاةَ', options: ['أَنْ', 'لَنْ', 'لِـ'], answer: 'لِـ', explain: 'Menjelaskan tujuan/alasan (untuk menonton pertandingan) → pakai لِـ.' },
+      { sentence: '... أَلْعَبَ كُرَةَ الْقَدَمِ مَسَاءَ الْيَوْمِ', options: ['أَنْ', 'لَنْ', 'لِـ'], answer: 'لَنْ', explain: 'Menafikan perbuatan yang akan datang (saya tidak akan bermain) → pakai لَنْ.' },
+      { sentence: 'أُحِبُّ ... أُطَالِعَ الدُّرُوسَ فِي غُرْفَةِ الْمُذَاكَرَةِ', options: ['أَنْ', 'لَنْ', 'لِـ'], answer: 'أَنْ', explain: 'Terletak di antara dua fi\'il (أُحِبُّ dan أُطَالِعَ) → pakai أَنْ.' },
+      { sentence: 'أَذْهَبُ إِلَى الْمَكْتَبَةِ ... أَسْتَعِيرَ الْكِتَابَ', options: ['أَنْ', 'لَنْ', 'لِـ'], answer: 'لِـ', explain: 'Menjelaskan tujuan pergi ke perpustakaan (untuk meminjam buku) → pakai لِـ.' },
+      { sentence: 'يَجْرِي اللَّاعِبُ بِسُرْعَةٍ ... يُسَجِّلَ الْهَدَفَ', options: ['أَنْ', 'لَنْ', 'لِـ'], answer: 'لِـ', explain: 'Menjelaskan tujuan berlari cepat (agar mencetak gol) → pakai لِـ.' },
+      { sentence: 'طَلَبَ أَحْمَدُ مِنْ أَبِيهِ ... يُغَيِّرَ بَرْنَامَجَ التِّلْفَازِ', options: ['أَنْ', 'لَنْ', 'لِـ'], answer: 'أَنْ', explain: 'Terletak di antara dua fi\'il (طَلَبَ dan يُغَيِّرَ) → pakai أَنْ.' },
+      { sentence: 'أَجْلِسُ أَمَامَ التِّلْفَازِ ... أُشَاهِدَ فِيلْمًا مُرْعِبًا', options: ['أَنْ', 'لَنْ', 'لِـ'], answer: 'لِـ', explain: 'Menjelaskan tujuan duduk di depan TV (untuk menonton) → pakai لِـ.' },
+      { sentence: 'اسْتَأْذَنَ أَحْمَدُ أَبَاهُ ... يُشَاهِدَ بَرْنَامَجًا فِي الرِّيَاضَةِ', options: ['أَنْ', 'لَنْ', 'لِـ'], answer: 'لِـ', explain: 'Menjelaskan tujuan meminta izin (untuk menonton program olahraga) → pakai لِـ.' },
+      { sentence: 'كُلُّ فَرِيقٍ يُرِيدُ ... يُخَلِّصَ الْكُرَةَ مِنْ أَقْدَامِ مُنَافِسِهِ', options: ['أَنْ', 'لَنْ', 'لِـ'], answer: 'أَنْ', explain: 'Terletak di antara dua fi\'il (يُرِيدُ dan يُخَلِّصَ) → pakai أَنْ.' },
+      { sentence: 'تَجْتَمِعُ الْأُسْرَةُ ... تَتَنَاوَلَ الْعَشَاءَ', options: ['أَنْ', 'لَنْ', 'لِـ'], answer: 'لِـ', explain: 'Menjelaskan alasan keluarga berkumpul (untuk makan malam) → pakai لِـ.' },
+    ];
+
+    const quizKoreksi = [
+      {
+        sentence: 'أَنَا أُشَجِّعُكَ أَنْ لَا تَتْرُكَ مُمَارَسَةَ السِّبَاحَةِ',
+        prompt: 'Tekan bagian yang perlu dikoreksi pada kalimat ini:',
+        options: ['أَنْ لَا تَتْرُكَ', 'أَنَا أُشَجِّعُكَ', 'مُمَارَسَةَ', 'السِّبَاحَةِ'],
+        answer: 'أَنْ لَا تَتْرُكَ',
+        explain: 'Dalam konteks larangan/anjuran tidak meninggalkan, lebih tepat menggunakan أَلَّا (إدغام أَنْ + لَا).'
+      },
+      {
+        sentence: 'أَنْصَحُكَ أَنْ تَسْتَيْقِظَ مُبَكِّرًا',
+        prompt: 'Apakah penggunaan أَنْ تَسْتَيْقِظَ sudah tepat?',
+        options: ['Sudah tepat (fathah)', 'Salah: harus تَسْتَيْقِظُ', 'Salah: harus تَسْتَيْقِظْ', 'Salah: buang أَنْ'],
+        answer: 'Sudah tepat (fathah)',
+        explain: 'Setelah أَنْ, fi\'il mudhari\' selain af\'alul khamsah berharakat fathah: تَسْتَيْقِظَ.'
+      },
+      {
+        sentence: 'يَجِبُ أَنْ يَصِلَ الطَّالِبُ إِلَى الْمَدْرَسَةِ فِي الْمِيعَادِ',
+        prompt: 'Pilih analisis Nahwu yang benar untuk kata يَصِلَ:',
+        options: ['Manshub fathah karena أَنْ', 'Majrur kasrah karena إِلَى', 'Marfu\' dhammah', 'Majzum sukun'],
+        answer: 'Manshub fathah karena أَنْ',
+        explain: 'Kata يَصِلَ didahului amil nashab أَنْ sehingga berharakat fathah.'
+      },
+      {
+        sentence: 'لَنْ تَنَالُوا الْبِرَّ حَتَّى تُنْفِقُوْا مِمَّا تُحِبُّوْنَ',
+        prompt: 'Mengapa kata تَنَالُوا tidak memakai huruf ن di akhirnya?',
+        options: ['Karena kemasukan لَنْ (af\'alul khamsah)', 'Karena jamak muannats', 'Karena isim maushul', 'Karena majrur'],
+        answer: 'Karena kemasukan لَنْ (af\'alul khamsah)',
+        explain: 'Tanda nashab af\'alul khamsah (تَنَالُونَ) adalah membuang huruf nun menjadi تَنَالُوا.'
+      },
+      {
+        sentence: 'أَنَا أُحِبُّ أَنْ أَلْتَقِطَ الصُّوَرَ',
+        prompt: 'Pilih bentuk yang tepat setelah أَنْ pada kata أَلْتَقِطُ:',
+        options: ['أَلْتَقِطَ', 'أَلْتَقِطُ', 'أَلْتَقِطْ', 'أَلْتَقِطِي'],
+        answer: 'أَلْتَقِطَ',
+        explain: 'Setelah amil nashab أَنْ, fi\'il mudhari\' mufrad berubah dari dhammah menjadi fathah: أَلْتَقِطَ.'
+      },
+    ];
+
+    const checklistItems = [
+      { id: 'c1', text: 'Saya hafal 11 mufrodat olahraga (الرِّيَاضَةُ).' },
+      { id: 'c2', text: 'Saya paham perbedaan fungsi أَنْ، لَنْ، dan لِـ.' },
+      { id: 'c3', text: 'Saya bisa membuang huruf nun (ن) pada af\'alul khamsah.' },
+      { id: 'c4', text: 'Saya sudah mencoba latihan & kuis interaktif.' },
+    ];
+
+    // ==================== STATE & LOCALSTORAGE ====================
+    const STORAGE_KEY = 'mts_arab_riyadhah_v3';
+    const defaultState = {
+      viewedCards: [],
+      visitedTabs: ['home'],
+      bestMufrodatScore: null,
+      bestNahwuScore: null,
+      bestKoreksiScore: null,
+      checklist: {},
+    };
+
+    let state = loadState();
+    let showTranslations = true;
+    let currentQuizMode = 'mufrodat';
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      let score = 0;
+      score += Math.min(20, Math.round((state.viewedCards.length / 6) * 20));
+      if (state.visitedTabs.includes('nahwu')) score += 20;
+      if (state.bestMufrodatScore !== null) score += 15;
+      if (state.bestNahwuScore !== null) score += 15;
+      if (state.bestKoreksiScore !== null) score += 15;
+      const doneChecks = checklistItems.filter((c) => state.checklist[c.id]).length;
+      score += Math.round((doneChecks / checklistItems.length) * 15);
+      score = Math.min(100, score);
+
+      document.getElementById('progressBar').style.width = score + '%';
+      document.getElementById('progressBadge').textContent = score + '% Selesai';
+      document.getElementById('mufrodatCounter').textContent = `${state.viewedCards.length} / 11 Dilihat`;
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach((el) => el.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        if (btn.dataset.nav === tabId) {
+          btn.classList.remove('text-slate-400', 'font-medium');
+          btn.classList.add('text-[#1B5E20]', 'font-bold');
+        } else {
+          btn.classList.add('text-slate-400', 'font-medium');
+          btn.classList.remove('text-[#1B5E20]', 'font-bold');
+        }
+      });
+
+      if (!state.visitedTabs.includes(tabId)) {
+        state.visitedTabs.push(tabId);
+        saveState();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchMufrodatSub(sub) {
+      const btnCards = document.getElementById('subtab-btn-cards');
+      const btnSent = document.getElementById('subtab-btn-sentences');
+      const panCards = document.getElementById('subpanel-cards');
+      const panSent = document.getElementById('subpanel-sentences');
+
+      if (sub === 'cards') {
+        panCards.classList.remove('hidden');
+        panSent.classList.add('hidden');
+        btnCards.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-[#1B5E20] shadow-sm';
+        btnSent.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-[#1B5E20]';
+      } else {
+        panCards.classList.add('hidden');
+        panSent.classList.remove('hidden');
+        btnSent.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-[#1B5E20] shadow-sm';
+        btnCards.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-[#1B5E20]';
+      }
+    }
+
+    // ==================== SPEECH AUDIO (AR-SA) ====================
+    function speakArabic(text, event) {
+      if (event) event.stopPropagation();
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'ar-SA';
+          utter.rate = 0.85;
+          window.speechSynthesis.speak(utter);
+          showToast('Memutar audio pelafalan...');
+        } else {
+          showToast('Browser tidak mendukung audio otomatis');
+        }
+      } catch (e) {
+        showToast('Audio belum tersedia di perangkat ini');
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 1800);
+    }
+
+    // ==================== RENDER MUFRODAT & SENTENCES ====================
+    function renderMufrodat() {
+      const container = document.getElementById('subpanel-cards');
+      container.innerHTML = mufrodatData
+        .map(
+          (item) => `
+          <div class="flip-card perspective h-52 cursor-pointer" onclick="flipCard(this, ${item.id})">
+            <div class="flip-card-inner relative w-full h-full">
+              <div class="flip-face absolute inset-0 bg-white rounded-3xl border-2 ${state.viewedCards.includes(item.id) ? 'border-[#2E7D32]' : 'border-[#A5D6A7]/70'} shadow-sm p-3 flex flex-col items-center justify-between">
+                <div class="w-full flex items-center justify-between">
+                  <span class="w-2.5 h-2.5 rounded-full ${state.viewedCards.includes(item.id) ? 'bg-[#2E7D32]' : 'bg-slate-200'}"></span>
+                  <button onclick="speakArabic('${item.ar}', event)" class="w-8 h-8 rounded-full bg-[#E8F5E9] text-[#1B5E20] hover:bg-[#A5D6A7]/50 flex items-center justify-center transition" aria-label="Dengarkan">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"/></svg>
+                  </button>
+                </div>
+                <div class="flex items-center justify-center bg-[#FAF8F2] rounded-2xl w-full py-1">${item.icon}</div>
+                <div class="ar-text text-xl sm:text-2xl font-bold text-[#1B5E20] text-center leading-tight">${item.ar}</div>
+              </div>
+              <div class="flip-face flip-back absolute inset-0 bg-gradient-to-br from-[#1B5E20] to-[#2E7D32] text-white rounded-3xl p-4 flex flex-col items-center justify-center text-center shadow-md">
+                <div class="text-xs text-[#A5D6A7] font-semibold mb-1">${item.tr}</div>
+                <div class="text-base font-extrabold mb-2">${item.idn}</div>
+                <div class="ar-text text-2xl font-bold text-[#F59E0B]">${item.ar}</div>
+                <button onclick="speakArabic('${item.ar}', event)" class="mt-2 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold flex items-center gap-1 transition">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"/></svg>
+                  Dengar
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function flipCard(el, id) {
+      el.classList.toggle('flipped');
+      if (!state.viewedCards.includes(id)) {
+        state.viewedCards.push(id);
+        saveState();
+      }
+    }
+
+    function renderSentences() {
+      const container = document.getElementById('sentencesList');
+      container.innerHTML = sentencesData
+        .map(
+          (s, idx) => `
+          <div class="bg-white rounded-2xl p-4 border border-[#A5D6A7]/70 shadow-sm flex items-start justify-between gap-3">
+            <div class="space-y-1 flex-1">
+              <div class="ar-text text-xl sm:text-2xl font-bold text-[#1B5E20] text-right">${s.ar}</div>
+              <div class="translation-line text-xs text-slate-600 ${showTranslations ? '' : 'hidden'}">${idx + 1}. ${s.idn}</div>
+            </div>
+            <button onclick="speakArabic('${s.ar}', event)" class="w-9 h-9 rounded-xl bg-[#E8F5E9] text-[#1B5E20] hover:bg-[#A5D6A7]/50 flex items-center justify-center shrink-0 mt-1" aria-label="Putar audio">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"/></svg>
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function toggleTranslations() {
+      showTranslations = !showTranslations;
+      document.getElementById('toggleTranslationBtn').textContent = showTranslations ? 'Sembunyikan' : 'Tampilkan';
+      document.querySelectorAll('.translation-line').forEach((el) => {
+        el.classList.toggle('hidden', !showTranslations);
+      });
+    }
+
+    // ==================== ACCORDION ====================
+    function toggleAccordion(id) {
+      const body = document.getElementById(id);
+      const icon = document.getElementById('icon-' + id);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    // ==================== QUIZ ENGINE (3 MODES) ====================
+    function switchQuizMode(mode) {
+      currentQuizMode = mode;
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+
+      ['mufrodat', 'nahwu', 'koreksi'].forEach((m) => {
+        const btn = document.getElementById('quiz-btn-' + m);
+        if (!btn) return;
+        btn.className =
+          m === mode
+            ? 'py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold transition bg-white text-[#1B5E20] shadow-sm'
+            : 'py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold transition text-slate-600 hover:text-[#1B5E20]';
+      });
+      renderQuiz();
+    }
+
+    function getQuizData() {
+      if (currentQuizMode === 'mufrodat') return quizMufrodat;
+      if (currentQuizMode === 'nahwu') return quizNahwu;
+      return quizKoreksi;
+    }
+
+    function renderQuiz() {
+      const data = getQuizData();
+      const box = document.getElementById('quizContainer');
+
+      if (quizIndex >= data.length) {
+        const finalScore = Math.round((quizScore / data.length) * 100);
+        if (currentQuizMode === 'mufrodat') state.bestMufrodatScore = Math.max(state.bestMufrodatScore || 0, finalScore);
+        else if (currentQuizMode === 'nahwu') state.bestNahwuScore = Math.max(state.bestNahwuScore || 0, finalScore);
+        else state.bestKoreksiScore = Math.max(state.bestKoreksiScore || 0, finalScore);
+        saveState();
+
+        const nextMode = currentQuizMode === 'mufrodat' ? 'nahwu' : currentQuizMode === 'nahwu' ? 'koreksi' : 'mufrodat';
+        const nextLabel = nextMode === 'nahwu' ? 'Mode B: Amil Nashab' : nextMode === 'koreksi' ? 'Mode C: Koreksi' : 'Mode A: Mufrodat';
+
+        box.innerHTML = `
+          <div class="text-center space-y-4 py-4 animate-fade">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 text-[#F59E0B] flex items-center justify-center border border-amber-200">
+              <svg class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[#2E7D32]">Latihan Selesai!</div>
+              <div class="text-4xl font-extrabold text-slate-800 mt-1">${finalScore}</div>
+              <p class="text-sm text-slate-600 mt-1">Kamu menjawab benar <strong>${quizScore}</strong> dari <strong>${data.length}</strong> soal.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-center pt-2">
+              <button onclick="switchQuizMode('${currentQuizMode}')" class="px-6 py-3 rounded-2xl bg-[#1B5E20] text-white font-bold text-sm hover:bg-[#2E7D32] transition">Ulangi Mode Ini</button>
+              <button onclick="switchQuizMode('${nextMode}')" class="px-6 py-3 rounded-2xl bg-[#E8F5E9] text-[#1B5E20] border border-[#A5D6A7] font-bold text-sm hover:bg-[#A5D6A7]/40 transition">
+                Coba ${nextLabel}
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = data[quizIndex];
+      const isArabicOpts = q.options.some((opt) => /[\u0600-\u06FF]/.test(opt));
+
+      let promptBlock = '';
+      if (currentQuizMode === 'mufrodat') {
+        promptBlock = `<div class="p-4 rounded-2xl bg-[#FAF8F2] border border-[#A5D6A7]/70 flex flex-col items-center gap-3 text-center">
+          <div class="p-3 bg-white rounded-2xl shadow-sm">${q.icon}</div>
+          <p class="text-sm font-bold text-slate-800">${q.prompt}</p>
+        </div>`;
+      } else if (currentQuizMode === 'nahwu') {
+        promptBlock = `<div class="p-5 rounded-2xl bg-[#FAF8F2] border border-[#A5D6A7]/70 text-center">
+          <div class="text-xs font-bold text-[#2E7D32] mb-2">Pilih Amil Nashab yang tepat:</div>
+          <div class="ar-text text-2xl sm:text-3xl font-bold text-[#1B5E20]">${q.sentence}</div>
+        </div>`;
+      } else {
+        promptBlock = `<div class="p-5 rounded-2xl bg-[#FAF8F2] border border-[#A5D6A7]/70 text-center space-y-2">
+          <div class="text-xs font-bold text-[#2E7D32]">${q.prompt}</div>
+          <div class="ar-text text-2xl sm:text-3xl font-bold text-[#1B5E20]">${q.sentence}</div>
+        </div>`;
+      }
+
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>Soal ${quizIndex + 1} / ${data.length}</span>
+            <span class="text-amber-900 bg-amber-100 px-2.5 py-1 rounded-full">Skor: ${quizScore}</span>
+          </div>
+
+          <div class="w-full h-1.5 bg-[#E8F5E9] rounded-full overflow-hidden">
+            <div class="h-full bg-[#2E7D32] transition-all" style="width:${((quizIndex + 1) / data.length) * 100}%"></div>
+          </div>
+
+          ${promptBlock}
+
+          <div class="grid ${currentQuizMode === 'nahwu' ? 'grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'} gap-2.5">
+            ${q.options
+              .map(
+                (opt) => `
+              <button
+                onclick="selectQuizOption(this, '${opt.replace(/'/g, "\\'")}')"
+                class="quiz-opt py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#2E7D32] active:scale-[0.98] font-bold text-slate-800 transition ${isArabicOpts ? 'ar-text text-xl sm:text-2xl' : 'text-sm'}"
+              >${opt}</button>
+            `
+              )
+              .join('')}
+          </div>
+
+          <div id="quizFeedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-medium"></div>
+
+          <button id="quizNextBtn" onclick="nextQuiz()" class="hidden w-full py-3.5 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white font-bold text-sm transition">
+            ${quizIndex + 1 === data.length ? 'Lihat Hasil Skor' : 'Soal Berikutnya →'}
+          </button>
+        </div>
+      `;
+      quizAnswered = false;
+    }
+
+    function selectQuizOption(btn, selected) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = getQuizData()[quizIndex];
+      const isCorrect = selected === q.answer;
+      if (isCorrect) quizScore++;
+
+      document.querySelectorAll('.quiz-opt').forEach((b) => {
+        b.disabled = true;
+        if (b.textContent.trim() === q.answer) {
+          b.className = b.className.replace('border-slate-200 bg-white', 'border-[#2E7D32] bg-[#E8F5E9] text-[#1B5E20]');
+        } else if (b === btn && !isCorrect) {
+          b.className = b.className.replace('border-slate-200 bg-white', 'border-rose-500 bg-rose-50 text-rose-900');
+        } else {
+          b.classList.add('opacity-60');
+        }
+      });
+
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.remove('hidden');
+      fb.className = isCorrect
+        ? 'p-4 rounded-2xl text-xs sm:text-sm font-medium bg-[#E8F5E9] text-[#1B5E20] border border-[#A5D6A7]'
+        : 'p-4 rounded-2xl text-xs sm:text-sm font-medium bg-rose-50 text-rose-900 border border-rose-200';
+      fb.innerHTML = `<strong>${isCorrect ? 'Benar! ' : 'Kurang tepat. '}</strong>${q.explain}`;
+
+      document.getElementById('quizNextBtn').classList.remove('hidden');
+    }
+
+    function nextQuiz() {
+      quizIndex++;
+      renderQuiz();
+    }
+
+    // ==================== RANGKUMAN & CHECKLIST ====================
+    function renderSummary() {
+      document.getElementById('summaryVocabList').innerHTML = mufrodatData
+        .map(
+          (m) => `
+          <div class="p-2.5 rounded-xl bg-[#FAF8F2] border border-[#A5D6A7]/70 flex flex-col">
+            <span class="ar-text text-lg font-bold text-[#1B5E20] leading-snug">${m.ar}</span>
+            <span class="text-[11px] text-slate-600">${m.idn}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('checklistContainer').innerHTML = checklistItems
+        .map(
+          (c) => `
+          <label class="flex items-center gap-3 p-3 rounded-2xl bg-[#FAF8F2] border border-[#A5D6A7]/70 cursor-pointer hover:bg-[#E8F5E9]/40 transition">
+            <input type="checkbox" ${state.checklist[c.id] ? 'checked' : ''} onchange="toggleCheck('${c.id}', this.checked)" class="w-5 h-5 rounded accent-[#1B5E20]" />
+            <span class="text-sm font-semibold text-slate-700">${c.text}</span>
+          </label>
+        `
+        )
+        .join('');
+    }
+
+    function toggleCheck(id, checked) {
+      state.checklist[id] = checked;
+      saveState();
+    }
+
+    // ==================== RESET MODAL ====================
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+    function confirmReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = { ...defaultState, visitedTabs: ['home'] };
+      closeResetModal();
+      renderMufrodat();
+      renderSummary();
+      switchQuizMode('mufrodat');
+      updateProgressUI();
+      switchTab('home');
+      showToast('Semua progres berhasil direset');
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMufrodat();
+      renderSentences();
+      renderQuiz();
+      renderSummary();
+      updateProgressUI();
+    });
+  </script>
+</body>
+</html>
